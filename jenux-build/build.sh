@@ -92,18 +92,6 @@ _usage ()
     echo "    -h                 This help message"
     exit ${1}
 }
-mv /etc/pacman.d/hooks /etc/pacman.d/hooks.prejenuxiso
-mv /etc/pacman.conf /etc/pacman.conf.prejenuxiso
-curl -sLo /etc/pacman.conf $baseurl/autobuildres/linux/pacman.$arch.conf  
-pacman -Sy
-for f in `curl -sL $baseurl/autobuildres/linux/pkg.$preset|tr \\  \\\n|grep -iw keyring`;do
-if pacman -Si $f > /dev/null 2>/dev/null;then
-export keyringpkgs=$keyringpkgs" "$f
-fi
-done
-for f in `echo $keyringpkgs`;do
-pacman --needed --noconfirm --overwrite \* -Syu $f
-done
 run_once() {
     if [[ ! -e ${work_dir}/build.${1}_${arch} ]]; then
         $1
@@ -888,9 +876,3 @@ sha512sum "${iso_name}-${iso_version}-${buildtype}.enroler.vmdk" > "${script_pat
 qemu-img convert -p -f raw -O vmdk "${script_path}/${out_dir}"/"${iso_name}-${iso_version}-${buildtype}.iso" "${script_path}/${out_dir}"/"${iso_name}-${iso_version}-${buildtype}.vmdk"
 sha512sum "${iso_name}-${iso_version}-${buildtype}.vmdk" > "${script_path}/${out_dir}"/"${iso_name}-${iso_version}-${buildtype}.vmdk.sha512"
 rm -rf ${work_dir} ${install_dir}
-if [ -e /etc/pacman.conf.prejenuxiso ];then
-mv /etc/pacman.conf.prejenuxiso /etc/pacman.conf
-fi
-if [ -e /etc/pacman.d/hooks.prejenuxiso ];then
-mv /etc/pacman.d/hooks.prejenuxiso /etc/pacman.d/hooks
-fi
