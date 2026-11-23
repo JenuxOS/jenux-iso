@@ -277,7 +277,7 @@ while true;do
 curl -L $baseurl"/autobuildres/linux/pkg."${preset}|tr \  \\n|sed "/pacstrap/d;/\/mnt/d;/--overwrite/d;/\\\\\*/d" > packages.${arch}
 if cat packages.${arch}|grep -iqw base;then
 if [ $arch = "aarch64" ];then
-sed -i "/qemu-system-arm/d;/qemu-system-x86/d;/qemu-emulators-full/d;/gnome-boxes/d" packages.${arch}
+sed -i "/qemu-system-arm/d;/xf86-video-ati/d;/qemu-system-x86/d;/qemu-emulators-full/d;/gnome-boxes/d" packages.${arch}
 fi
 if [ $arch = "i686" ];then
 sed -i "/qemu-img/d;/vlc/d;/nvidia-prime/d;s|qemu-base|qemu-headless|g;s|brave-bin|firefox|g" packages.${arch}
